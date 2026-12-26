@@ -1,0 +1,12 @@
+REVIEW   6 references / 8 scans
+ Ref  Scan    Score  Rotate CCW   Finding
+   1     1    0.929           -   match
+   2     3    0.929           -   match
+   3     -    0.515           -   missing
+   4     2    1.000      90 deg   match
+   5     4    0.922           -   match
+   6     5    0.925           -   ambiguous   scan 6
+   -     6    0.925           -   possible_duplicate   ref 6
+   -     7    0.505           -   extra
+   -     8        -           -   unreadable_scan
+Order conflict: reference 4 occurs before 2

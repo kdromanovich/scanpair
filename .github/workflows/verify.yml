@@ -1,0 +1,36 @@
+name: Verify page matching
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e '.[dev]'
+      - run: ruff format --check . && ruff check . && mypy
+      - run: python -m unittest discover -s tests -v
+      - name: Exercise a packaged CLI outside the source directory
+        run: |
+          python -m build
+          python -m venv "$RUNNER_TEMP/wheel"
+          "$RUNNER_TEMP/wheel/bin/pip" install dist/*.whl
+          cd "$RUNNER_TEMP"
+          tool="$RUNNER_TEMP/wheel/bin/scanpair"
+          "$tool" demo --save packet --map review.png
+          test -s review.png
+          "$tool" check packet/reference packet/reference
+          code=0
+          "$tool" check packet/reference packet/scan --sheet packet.review.json || code=$?
+          test "$code" -eq 1
+          code=0
+          "$tool" plan packet/reference packet/scan packet.review.json || code=$?
+          test "$code" -eq 2

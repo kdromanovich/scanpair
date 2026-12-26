@@ -1,0 +1,74 @@
+[
+  {
+    "variant": "copy",
+    "references": 12,
+    "matches": 12,
+    "same_page": 12,
+    "different_content": 0,
+    "localized_change": 0
+  },
+  {
+    "variant": "quarter",
+    "references": 12,
+    "matches": 12,
+    "same_page": 12,
+    "different_content": 0,
+    "localized_change": 0
+  },
+  {
+    "variant": "inverted",
+    "references": 12,
+    "matches": 12,
+    "same_page": 12,
+    "different_content": 0,
+    "localized_change": 0
+  },
+  {
+    "variant": "margins",
+    "references": 12,
+    "matches": 12,
+    "same_page": 12,
+    "different_content": 0,
+    "localized_change": 0
+  },
+  {
+    "variant": "low-contrast",
+    "references": 12,
+    "matches": 12,
+    "same_page": 12,
+    "different_content": 0,
+    "localized_change": 0
+  },
+  {
+    "variant": "skew",
+    "references": 12,
+    "matches": 12,
+    "same_page": 12,
+    "different_content": 0,
+    "localized_change": 0
+  },
+  {
+    "variant": "unrelated",
+    "references": 12,
+    "matches": 0,
+    "same_page": 0,
+    "different_content": 0,
+    "localized_change": 0
+  },
+  {
+    "variant": "small-edit",
+    "references": 12,
+    "matches": 6,
+    "same_page": 0,
+    "different_content": 6,
+    "localized_change": 6
+  },
+  {
+    "variant": "edit-rescanned",
+    "references": 12,
+    "matches": 12,
+    "same_page": 0,
+    "different_content": 12,
+    "localized_change": 0
+  }
+]
